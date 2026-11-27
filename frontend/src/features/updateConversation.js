@@ -1,8 +1,8 @@
 import api from "../../utils/axios.js"
 
-export const createConversations = async () => {
+export const updateConversation = async (payload) => {
   try {
-    const {data} = await api.get("/api/chat/create-conversation")
+    const {data} = await api.post("/api/chat/update-conversation",payload)
     console.log(data)
     return data
   } catch (error) {

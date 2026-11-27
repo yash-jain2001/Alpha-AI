@@ -18,8 +18,7 @@ const MessageList = () => {
               How can i help you?
             </p>
             <p className="text-[15px] text-slate-600 max-w-65 leading-relaxed ">
-              Ask me anything - code, ideas, explanations, or just a quick
-              question.
+              Ask me anything - code, ideas, explanations, or just a quick question.
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-2 mt-1">
@@ -35,9 +34,9 @@ const MessageList = () => {
           </div>
         </div>
       ) : (
-        <div>
+        <div className=" flex flex-col gap-2">
           {messages?.map((msg, i) => (
-            <div>
+            <div key={msg._id || i} className="">
               <MessageBubble role={msg.role} content={msg.content}/>
             </div>
           ))}

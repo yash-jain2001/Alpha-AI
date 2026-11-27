@@ -3,10 +3,13 @@ import Navbar from "./Navbar";
 import MessageList from "./MessageList";
 import ChatInput from "./ChatInput";
 import { getMessages } from "../features/getMessages";
-import { createConversations } from "../features/createConversations";
+import { createConversation } from "../features/createConversation";
 import { useDispatch, useSelector } from "react-redux";
 import { setMessages } from "../redux/messageSlice";
-import { addConversation, setSelectedConversation } from "../redux/conversationSlice";
+import {
+  addConversation,
+  setSelectedConversation,
+} from "../redux/conversationSlice";
 import { Plus, Sparkles } from "lucide-react";
 
 const ChatArea = () => {
@@ -15,17 +18,17 @@ const ChatArea = () => {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    if (selectedConversation) {
+    if (selectedConversation?._id) {
       const getMsg = async () => {
-        const data = await getMessages(selectedConversation?._id);
+        const data = await getMessages(selectedConversation._id);
         dispatch(setMessages(data));
       };
       getMsg();
     }
-  }, [selectedConversation]);
+  }, [selectedConversation?._id]);
 
   const handleNewChat = async () => {
-    const data = await createConversations();
+    const data = await createConversation();
     if (data) {
       dispatch(addConversation(data));
       dispatch(setSelectedConversation(data));
@@ -57,7 +60,8 @@ const ChatArea = () => {
 
             <p className="text-slate-400 text-base sm:text-lg max-w-lg leading-relaxed">
               {userData?.name ? `Hello, ${userData.name.split(" ")[0]}! ` : ""}
-              Start a new conversation to brainstorm ideas, write and debug code, or explore insights with specialized AI agents.
+              Start a new conversation to brainstorm ideas, write and debug
+              code, or explore insights with specialized AI agents.
             </p>
 
             <button

@@ -3,6 +3,8 @@ import React, { useState } from "react";
 import sendMessage from "../features/sendMessage";
 import { useDispatch, useSelector } from "react-redux";
 import { addMessage } from "../redux/messageSlice";
+import { updateConversation } from "../features/updateConversation";
+import { setConversationTitle } from "../redux/conversationSlice";
 
 const ChatInput = () => {
   const { selectedConversation } = useSelector((state) => state.conversations);
@@ -10,17 +12,42 @@ const ChatInput = () => {
   const dispatch = useDispatch();
 
   const [value, setValue] = useState("");
+
   const handleSendMessage = async () => {
+    const promptText = value.trim();
+    if (!promptText || !selectedConversation?._id) return;
+
+    dispatch(addMessage({ role: "user", content: promptText }));
+    setValue("");
+
+    // If this is a New Chat, update the title to the first prompt
+    if (selectedConversation.title === "New Chat") {
+      const title =
+        promptText.length > 30 ? promptText.slice(0, 30) + "..." : promptText;
+
+      updateConversation({
+        id: selectedConversation._id,
+        title,
+      });
+
+      dispatch(
+        setConversationTitle({
+          conversationId: selectedConversation._id,
+          title,
+        }),
+      );
+    }
+
     const payload = {
-      prompt: value.trim(),
+      prompt: promptText,
       conversationId: selectedConversation._id,
     };
-    dispatch(addMessage({ role: "user", content: value.trim() }));
-    setValue("");
     const data = await sendMessage(payload);
     dispatch(addMessage({ role: "assistant", content: data }));
     console.log(data);
   };
+
+
 
   return (
     <div className="w-full overflow-hidden px-3 md:px-5 py-4 border-t border-white/6 bg-[#0d0f14]">

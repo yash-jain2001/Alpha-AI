@@ -18,7 +18,7 @@ import {
   addConversation,
   setSelectedConversation,
 } from "../redux/conversationSlice";
-import { createConversations } from "../features/createConversations";
+import { createConversation } from "../features/createConversation";
 import { logOut } from "../features/logout";
 import { setUserData } from "../redux/userSlice";
 
@@ -42,10 +42,10 @@ const Sidebar = () => {
   }, [userData?._id]);
 
   const handleCreateConversation = async () => {
-    const data = await createConversations();
+    const data = await createConversation();
     if (data) {
       dispatch(addConversation(data));
-      dispatch(setSelectedConversation(data))
+      dispatch(setSelectedConversation(data));
     }
   };
 
