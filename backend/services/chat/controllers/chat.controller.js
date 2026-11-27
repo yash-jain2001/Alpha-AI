@@ -32,7 +32,7 @@ export const updateConversation = async(req, res)=>{
     const {id, title}=req.body
     const conversation = await Conversation.findByIdAndUpdate(id,{
         title
-    })
+    }, { new: true })
     return res.status(200).json(conversation)
  } catch (error) {
     return res.status(500).json({message:`update conversation error ${error}`})
