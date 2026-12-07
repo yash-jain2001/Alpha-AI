@@ -1,4 +1,14 @@
-import { Mic, Paperclip, SendHorizontal } from "lucide-react";
+import {
+  Code2,
+  FileText,
+  Globe,
+  ImageIcon,
+  MessageSquare,
+  Mic,
+  Paperclip,
+  SendHorizontal,
+  Zap,
+} from "lucide-react";
 import React, { useState } from "react";
 import sendMessage from "../features/sendMessage";
 import { useDispatch, useSelector } from "react-redux";
@@ -12,6 +22,7 @@ const ChatInput = () => {
   const dispatch = useDispatch();
 
   const [value, setValue] = useState("");
+  const [selectedAgent, setSelectedAgent] = useState("Auto");
 
   const handleSendMessage = async () => {
     const promptText = value.trim();
@@ -41,17 +52,75 @@ const ChatInput = () => {
     const payload = {
       prompt: promptText,
       conversationId: selectedConversation._id,
+      agent:selectedAgent.toLowerCase()
     };
     const data = await sendMessage(payload);
-    dispatch(addMessage({ role: "assistant", content: data }));
+    if (!data) return;
+
+    dispatch(
+      addMessage({
+        role: "assistant",
+        content: typeof data === "string" ? data : data.answer,
+        images: data.images || [],
+      }),
+    );
     console.log(data);
   };
 
-
+  const agents = [
+    {
+      id: "auto",
+      icon: Zap,
+      label: "Auto",
+    },
+    {
+      id: "chat",
+      icon: MessageSquare,
+      label: "Chat",
+    },
+    {
+      id: "coding",
+      icon: Code2,
+      label: "Coding",
+    },
+    {
+      id: "pdf",
+      icon: FileText,
+      label: "PPT",
+    },
+    {
+      id: "image",
+      icon: ImageIcon,
+      label: "Image",
+    },
+    {
+      id: "search",
+      icon: Globe,
+      label: "Search",
+    },
+  ];
 
   return (
     <div className="w-full overflow-hidden px-3 md:px-5 py-4 border-t border-white/6 bg-[#0d0f14]">
-      <div className="flex flex-col gap-2 bg-white/3 border border-white/7 rounded-xl px-4 pt-1 pb-3">
+      <div className="flex flex-col gap-2 bg-white/3 border border-white/7 rounded-xl px-4 pt-3 pb-3">
+        <div className="flex w-[80%] gap-2 pr-2 flex-wrap">
+          {agents.map((agent) => {
+            const isActive = selectedAgent === agent.label;
+            const Icon = agent.icon;
+            return (
+              <div
+                onClick={() => setSelectedAgent(agent.label)}
+                className={`flex-shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-medium border transition-all cursor-pointer ${isActive ? "bg-linear-to-r from-indigo-500 to-violet-600 text-white border-transparent shadow-[0_1px_8px_rgba(99,102,241,0.35)]" : "bg-white/3 text-slate-400 border-white/6 hover:bg-white/7"}`}
+              >
+                <Icon
+                  size={14}
+                  className={isActive ? "text-white" : "text-slate-500"}
+                />
+                {agent.label}
+              </div>
+            );
+          })}
+        </div>
         <textarea
           onChange={(e) => setValue(e.target.value)}
           value={value}

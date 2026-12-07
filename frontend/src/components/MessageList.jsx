@@ -37,7 +37,7 @@ const MessageList = () => {
         <div className=" flex flex-col gap-2">
           {messages?.map((msg, i) => (
             <div key={msg._id || i} className="">
-              <MessageBubble role={msg.role} content={msg.content}/>
+              <MessageBubble role={msg.role} content={msg.content} images={msg.images||[]}/>
             </div>
           ))}
         </div>

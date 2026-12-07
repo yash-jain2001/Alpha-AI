@@ -6,7 +6,7 @@ const sendMessage = async(payload) => {
         const {data} = await api.post("/api/agent/chat",payload)
         return data
     } catch (error) {
-        console.log(error)
+        console.log(error.response?.data || error)
         return null
     }
   

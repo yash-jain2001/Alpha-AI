@@ -4,13 +4,17 @@ import { addMessage } from "../config/memory.js";
 
 export const agent = async (req, res) => {
   try {
-    const { prompt, conversationId } = req.body;
+    const { prompt, conversationId , agent} = req.body;
     
     const result = await graph.invoke({
       prompt,
       conversationId,
+      agent
     });
     const response = result.aiResponse;
+    if (!response) {
+      return res.status(500).json({ message: "agent error: empty response from agent" });
+    }
     await addMessage(conversationId, "user", prompt);
     await addMessage(conversationId, "assistant", response);
 
@@ -25,9 +29,15 @@ export const agent = async (req, res) => {
       conversationId,
       role: "assistant",
       content: response,
+      images: result.images
     });
-    return res.status(200).json(response);
+    return res.status(200).json({
+      answer: response,
+      images: result.images
+    }
+    );
   } catch (error) {
+    console.error("Agent controller error:", error);
     return res.status(500).json({ message: `agent error ${error}` });
   }
 };
