@@ -60,8 +60,8 @@ const ChatInput = () => {
     dispatch(
       addMessage({
         role: "assistant",
-        content: typeof data === "string" ? data : data.answer,
-        images: data.images || [],
+        content: typeof data === "string" ? data : data?.answer,
+        images: data?.images || [],
       }),
     );
     console.log(data);

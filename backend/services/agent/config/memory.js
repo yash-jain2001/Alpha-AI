@@ -9,7 +9,7 @@ export const getMemory = async(conversationId)=>{
     }
     const messages = await getMessages(conversationId)
     const recent = messages.slice(-20)
-    await redis.set(key,JSON.stringify(messages), "EX",86400)
+    await redis.set(key,JSON.stringify(recent), "EX",86400)
     return recent
 }
 

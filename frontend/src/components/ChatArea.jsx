@@ -38,7 +38,7 @@ const ChatArea = () => {
   return (
     <div className="flex flex-1 h-screen overflow-hidden bg-[#0d0f14]">
       {selectedConversation ? (
-        <div className="flex flex-col w-full h-full">
+        <div className="flex flex-col min-w-0 h-full">
           <Navbar />
           <MessageList />
           <ChatInput />

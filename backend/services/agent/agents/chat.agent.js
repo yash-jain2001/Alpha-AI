@@ -11,11 +11,13 @@ export const chatAgent = async (state) => {
   const rawHistory = await getMemory(state.conversationId);
   const history = Array.isArray(rawHistory) ? rawHistory : [];
 
-  const searchContext = state.searchResults ? `
+  const searchContext = state.searchResults
+    ? `
   Web Search Results : ${JSON.stringify(state.searchResults)}
 
   Answer the user using only the above search results.
-  `:""
+  `
+    : "";
 
   const systemPrompt = `You are Alpha AI, an intelligent ai assistent.
 
