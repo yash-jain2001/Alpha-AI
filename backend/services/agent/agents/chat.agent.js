@@ -20,8 +20,7 @@ export const chatAgent = async (state) => {
     : "";
 
   const systemPrompt = `You are Alpha AI, an intelligent ai assistent.
-
-
+  
   ${searchContext}
   If searchContext exists: 
   - Use search resulta to answer.
