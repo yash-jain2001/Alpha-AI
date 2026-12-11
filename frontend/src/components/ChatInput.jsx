@@ -12,7 +12,7 @@ import {
 import React, { useState } from "react";
 import sendMessage from "../features/sendMessage";
 import { useDispatch, useSelector } from "react-redux";
-import { addMessage } from "../redux/messageSlice";
+import { addMessage, setArtifacts } from "../redux/messageSlice";
 import { updateConversation } from "../features/updateConversation";
 import { setConversationTitle } from "../redux/conversationSlice";
 
@@ -62,8 +62,9 @@ const ChatInput = () => {
         role: "assistant",
         content: typeof data === "string" ? data : data?.answer,
         images: data?.images || [],
-      }),
+      }), 
     );
+    dispatch(setArtifacts(data?.artifacts || []))
     console.log(data);
   };
 

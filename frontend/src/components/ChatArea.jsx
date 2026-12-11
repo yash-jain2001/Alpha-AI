@@ -5,7 +5,7 @@ import ChatInput from "./ChatInput";
 import { getMessages } from "../features/getMessages";
 import { createConversation } from "../features/createConversation";
 import { useDispatch, useSelector } from "react-redux";
-import { setMessages } from "../redux/messageSlice";
+import { setArtifacts, setMessages } from "../redux/messageSlice";
 import {
   addConversation,
   setSelectedConversation,
@@ -22,6 +22,8 @@ const ChatArea = () => {
       const getMsg = async () => {
         const data = await getMessages(selectedConversation._id);
         dispatch(setMessages(data));
+        const latestArtifactMessage = [...data].reverse().find(msg=>msg.artifacts && msg.artifacts.length > 0)
+        dispatch(setArtifacts(latestArtifactMessage.artifacts || []))
       };
       getMsg();
     }
@@ -36,7 +38,7 @@ const ChatArea = () => {
   };
 
   return (
-    <div className="flex flex-1 h-screen overflow-hidden bg-[#0d0f14]">
+    <div className="flex  flex-1 h-screen overflow-hidden bg-[#0d0f14]">
       {selectedConversation ? (
         <div className="flex flex-col w-full h-full">
           <Navbar />
