@@ -83,6 +83,17 @@ const MessageBubble = ({ role, content, images }) => {
             td: ({ children }) => (
               <td className="border border-white/10 px-3 py-2">{children}</td>
             ),
+            img:({src})=>{
+              if(!src)return null
+              return(
+                <img src={src}
+                loading="lazy"
+                onClick={() => setLigtBox(src)}
+                onError={(e) => e.currentTarget.remove()}
+                className="w-48 h-60 rounded-xl object-cover border border-white/10 cursor-zoom-in hover:opacity-80 transition"
+               />
+              )
+            },
             a: ({ href, children }) => (
               <a
                 href={href}
