@@ -42,11 +42,8 @@ export const visionAgent =async (state)=>{
         return{
             ...state,
             aiResponse: `
-
 ![Generated Image](${downloadUrl})
-
-📤 [Download Image](${downloadUrl})
-
+[📩Download Image](${downloadUrl})
 ⏳ Link expires in 24hr`
         }
         

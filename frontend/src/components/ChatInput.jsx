@@ -85,9 +85,14 @@ const ChatInput = () => {
       label: "Coding",
     },
     {
-      id: "pdf",
+      id: "ppt",
       icon: FileText,
       label: "PPT",
+    },
+    {
+      id: "pdf",
+      icon: FileText,
+      label: "PDF",
     },
     {
       id: "vision",
